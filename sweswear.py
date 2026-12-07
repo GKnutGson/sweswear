@@ -42,13 +42,19 @@ speed = 2
 counter = 0
 export_count = 10
 
-with open("splashes.txt", "r") as splash:
-    line = splash.readlines()
+
 
 print("\n" + "\033[94m" + "========================================")
 print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
 print("\033[93m" + "========================================")
-print("\033[38;5;245m" + random.choice(line).rstrip())
+
+
+def splash():
+    with open("splashes.txt", "r") as splash:
+        line = splash.readlines()
+        print("\033[38;5;245m" + random.choice(line).rstrip())
+
+splash()
 
 def generate():
     global color
@@ -198,6 +204,9 @@ counter | displays number of generated combos""")
 
     elif command.lower() == "export":
         export()
+
+    elif command.lower() == "splash":
+        splash()
 
     elif command == "":
         generate()
