@@ -39,7 +39,8 @@ colors = {
 color = colors["red"]
 random_color_mode = False
 speed = 2
-counter = 0
+gen_counter = 0
+export_counter = 0
 export_count = 10
 
 
@@ -67,7 +68,7 @@ splash()
 
 def generate():
     global color
-    global counter
+    global gen_counter
     while True:
         prefix = random.choice(swearboard0)
         swear1 = random.choice(swearboard1)
@@ -85,13 +86,13 @@ def generate():
         if random_color_mode:
             color = random.choice(list(colors.values()))
 
-        counter += 1
+        gen_counter += 1
 
         print(color + prefix, swear1 + swear2 + "!" + "\033[0m")
         break
 
 def write():
-    global counter
+    global export_counter
     while True:
         prefix = random.choice(swearboard0)
         swear1 = random.choice(swearboard1)
@@ -106,7 +107,7 @@ def write():
         ):
             continue
 
-        counter += 1
+        export_counter += 1
 
         return(prefix, swear1 + swear2 + "!\n")
 
@@ -154,8 +155,10 @@ while True:
         except KeyboardInterrupt:
             print("\033[93m" + "\n" + "AutoSwear stopped!")
 
-    elif command.lower() == "counter":
-        print("\033[93m" + "Generated combos:", counter)
+    elif command.lower() == "stats":
+        print("\033[93m" "===== SweSwear stats =====")
+        print("\033[94m" + "Generated combos:", gen_counter)
+        print("\033[94m" + "Exported combos:", export_counter)
 
     elif command.lower().startswith("color "):
         color_name = command[6:].lower()
@@ -172,7 +175,7 @@ while True:
             print("\033[91m" + "Unknown color!")
 
     elif command.lower() == "color":
-        print("\033[93m" + "Colors:", "\033[91m" + "red,", "\033[92m" + "green,", "\033[93m" + "yellow,", "\033[94m" + "blue,", "\033[95m" + "purple,", "\033[96m" + "cyan,", "\033[97m" + "white,", "\033[38;5;208m" + "orange,", "\033[38;5;213m" + "pink,", "\033[38;5;198m" + "hotpink,", "\033[38;5;201m" + "magenta,", "\033[38;5;118m" + "lime,", "\033[38;5;22m" + "darkgreen,", "\033[38;5;37m" + "teal,", "\033[38;5;45m" + "turquoise,", "\033[38;5;117m" + "skyblue,", "\033[38;5;17m" + "navy,", "\033[38;5;220m" + "gold,", "\033[38;5;203m" + "coral,", "\033[38;5;210m" + "salmon,", "\033[38;5;135m" + "violet,", "\033[38;5;54m" + "indigo,", "\033[38;5;183m" + "lavender,", "\033[38;5;94m" + "brown,", "\033[38;5;245m" + "grey,", "\033[38;5;250m" + "silver,", "\033[30m" + "black,", "\033[0m" + "default,", "\033[91m" + "r" + "\033[38;5;208m" + "a" + "\033[93m" + "n" "\033[92m" + "d" + "\033[96m" + "\033[94m" "o" + "\033[95m" + "m!")
+        print("\033[93m" + "Colors:", "\033[91m" + "red,", "\033[92m" + "green,", "\033[93m" + "yellow,", "\033[94m" + "blue,", "\033[95m" + "purple,", "\033[96m" + "cyan,", "\033[97m" + "white,", "\033[38;5;208m" + "orange,", "\033[38;5;213m" + "pink,", "\033[38;5;198m" + "hotpink,", "\033[38;5;201m" + "magenta,", "\033[38;5;118m" + "lime,", "\033[38;5;22m" + "darkgreen,", "\033[38;5;37m" + "teal,", "\033[38;5;45m" + "turquoise,", "\033[38;5;117m" + "skyblue,", "\033[38;5;17m" + "navy,", "\033[38;5;220m" + "gold,", "\033[38;5;203m" + "coral,", "\033[38;5;210m" + "salmon,", "\033[38;5;135m" + "violet,", "\033[38;5;54m" + "indigo,", "\033[38;5;183m" + "lavender,", "\033[38;5;94m" + "brown,", "\033[38;5;245m" + "grey,", "\033[38;5;250m" + "silver,", "\033[30m" + "black,", "\033[0m" + "default,", "\033[91m" + "r" + "\033[38;5;208m" + "a" + "\033[93m" + "n" + "\033[92m" + "d" + "\033[96m" + "\033[94m" "o" + "\033[95m" + "m!")
 
     elif command.lower().startswith("speed "):
         try:
@@ -196,7 +199,7 @@ while True:
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
-counter - displays number of generated combos
+stats - displays statistics
 splash - displays a random splash text""")
 
     elif command.lower().startswith("export "):
