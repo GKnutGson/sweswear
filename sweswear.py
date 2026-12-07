@@ -50,9 +50,18 @@ print("\033[93m" + "========================================")
 
 
 def splash():
-    with open("splashes.txt", "r") as splash:
-        line = splash.readlines()
-        print("\033[38;5;245m" + random.choice(line).rstrip())
+    try:
+        with open("splashes.txt", "r", encoding="utf-8") as file:
+            lines = [line.strip() for line in file if line.strip()]
+
+        if lines:
+            print("\033[38;5;245m" + random.choice(lines).rstrip())
+
+        else:
+            print("\033[91m" + "splashes.txt is empty!")
+
+    except FileNotFoundError:
+        print("\033[91m" + "splashes.txt not found!")
 
 splash()
 
@@ -184,10 +193,11 @@ while True:
 
     elif command.lower() == "help":
         print("""Commands:
-autoswear | swears automatically
-color [color] | changes color
-speed [seconds] | changes AutoSwear speed
-counter | displays number of generated combos""")
+autoswear - swears automatically
+color [color] - changes color
+speed [seconds] - changes AutoSwear speed
+counter - displays number of generated combos
+splash - displays a random splash text""")
 
     elif command.lower().startswith("export "):
         try:
