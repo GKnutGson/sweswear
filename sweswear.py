@@ -103,7 +103,7 @@ def export():
             for i in range(int(export_count)):
                 f.writelines(write())
 
-            print(f"File created: {file_path}" + "!")
+            print("\033[93m" f"Created file {file_path} with", export_count, "combos!")
 
     except FileExistsError:
         print("\033[91m" + "File already exists!")
@@ -164,17 +164,17 @@ while True:
             speed = float(command[6:])
 
             if speed <= 0:
-                print("\033[91m" + "Speed must be greater than 0!")
+                print("\033[91m" + "AutoSwear speed must be greater than 0!")
                 speed = 2
 
             else:
-                print("\033[93m" + f"Speed set to {speed} seconds!")
+                print("\033[93m" + f"AutoSwear speed set to {speed} seconds!")
 
         except ValueError:
             print("\033[91m" + "Invalid speed!")
 
     elif command.lower() == "speed":
-        print("\033[91m" + "Speed must be specified!")
+        print("\033[91m" + "AutoSwear speed must be specified!")
 
     elif command.lower() == "help":
         print("""Commands:
@@ -185,7 +185,7 @@ counter | displays number of generated combos""")
 
     elif command.lower().startswith("export "):
         try:
-            export_count = float(command[6:])
+            export_count = int(command[6:])
             if export_count <= 0:
                 print("\033[91m" + "Can't export less than 1 combo!")
                 export_count = 10
@@ -194,7 +194,7 @@ counter | displays number of generated combos""")
                 export()
 
         except ValueError:
-            print("\033[91m" + "Invalid!")
+            print("\033[91m" + "Invalid combo count!")
 
     elif command.lower() == "export":
         export()
