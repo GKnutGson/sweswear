@@ -39,7 +39,8 @@ colors = {
 color = colors["red"]
 random_color_mode = False
 speed = 2
-counter = 0
+gen_counter = 0
+export_counter = 0
 export_count = 10
 
 
@@ -67,7 +68,7 @@ splash()
 
 def generate():
     global color
-    global counter
+    global gen_counter
     while True:
         prefix = random.choice(swearboard0)
         swear1 = random.choice(swearboard1)
@@ -85,13 +86,13 @@ def generate():
         if random_color_mode:
             color = random.choice(list(colors.values()))
 
-        counter += 1
+        gen_counter += 1
 
         print(color + prefix, swear1 + swear2 + "!" + "\033[0m")
         break
 
 def write():
-    global counter
+    global export_counter
     while True:
         prefix = random.choice(swearboard0)
         swear1 = random.choice(swearboard1)
@@ -106,7 +107,7 @@ def write():
         ):
             continue
 
-        counter += 1
+        export_counter += 1
 
         return(prefix, swear1 + swear2 + "!\n")
 
@@ -154,8 +155,10 @@ while True:
         except KeyboardInterrupt:
             print("\033[93m" + "\n" + "AutoSwear stopped!")
 
-    elif command.lower() == "counter":
-        print("\033[93m" + "Generated combos:", counter)
+    elif command.lower() == "stats":
+        print("\033[93m" "===== SweSwear stats =====")
+        print("\033[94m" + "Generated combos:", gen_counter)
+        print("\033[94m" + "Exported combos:", export_counter)
 
     elif command.lower().startswith("color "):
         color_name = command[6:].lower()
@@ -196,7 +199,7 @@ while True:
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
-counter - displays number of generated combos
+stats - displays statistics
 splash - displays a random splash text""")
 
     elif command.lower().startswith("export "):
