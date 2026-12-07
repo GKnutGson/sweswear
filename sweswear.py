@@ -157,8 +157,8 @@ while True:
 
     elif command.lower() == "stats":
         print("\033[93m" "===== SweSwear stats =====")
-        print("\033[94m" + "Generated combos:", gen_counter)
-        print("\033[94m" + "Exported combos:", export_counter)
+        print("\033[94m" + "Generated combos:" + "\033[91m", gen_counter)
+        print("\033[94m" + "Exported combos:" + "\033[91m", export_counter)
 
     elif command.lower().startswith("color "):
         color_name = command[6:].lower()
@@ -199,6 +199,7 @@ while True:
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
+export [combo count] - creates a file with combos
 stats - displays statistics
 splash - displays a random splash text""")
 
