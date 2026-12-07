@@ -1,9 +1,9 @@
 import random
 import time
 
-swearboard0 = ["Jävla", "Helvetes", "Dumma", "Korkade", "Satans", "Fans", "Din jävla"]
-swearboard1 = ["fitt", "skit", "jävel", "satans", "hor", "CP-", "kuk", "röv", "idiot", "helvetes", "arsel", "gubb", "äckel", "mongo", "troglodyt", "gammel", "ärke", "ung", "snusk", "knull"]
-swearboard2 = ["jävel", "satan", "hora", "kuk", "fitta", "hål", "unge", "kärring", "idiot", "stövel", "tratt", "gubbe", "röv", "mongo", "skägg", "pajas", "gamling", "sugare", "hummer", "knullare"]
+swearboard0 = ["Jävla", "Helvetes", "Dumma", "Korkade", "Satans", "Fans", "Din jävla", "Korkade jävla", "Helvetes jävla", "Fucking", "Tröga", "Tröga jävla", "Fittiga", "Fittiga jävla"]
+swearboard1 = ["fitt", "skit", "jävel", "satans", "hor", "CP-", "kuk", "röv", "idiot", "helvetes", "arsel", "gubb", "äckel", "mongo", "troglodyt", "gammel", "ärke", "ung", "snusk", "knull", "snor", "pung"]
+swearboard2 = ["jävel", "satan", "hora", "kuk", "fitta", "hål", "unge", "kärring", "idiot", "stövel", "tratt", "gubbe", "röv", "mongo", "skägg", "pajas", "gamling", "sugare", "hummer", "knullare", "moggis", "balle", "penis"]
 
 colors = {
     "red": "\033[91m",
