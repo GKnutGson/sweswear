@@ -109,7 +109,7 @@ def write():
 
         export_counter += 1
 
-        return(prefix, swear1 + swear2 + "!\n")
+        return(prefix + " " + swear1 + swear2 + "!\n")
 
 file_path = "sweswear.txt"
 
