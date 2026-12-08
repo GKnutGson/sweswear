@@ -94,13 +94,11 @@ def swear():
     print(color + combo, "\033[0m")
     gen_counter += 1
 
-file_path = "sweswear.txt"
-
 def export():
     global export_counter
-    file = file_path
+    file_path = "sweswear.txt"
     try:
-        with open(file, "x", encoding="utf-8") as f:
+        with open(file_path, "x", encoding="utf-8") as f:
             for i in range(int(export_count)):
                 f.writelines(generate() + "\n")
                 export_counter += 1
@@ -108,8 +106,7 @@ def export():
             print("\033[93m" f"Created file '{file_path}' with", export_count, "combos!")
 
     except FileExistsError:
-        print("\033[91m" + "File already exists, retrying!")
-        export()
+        print("\033[91m" + "File already exists!")
 
 def rickroll():
     time.sleep(1)
@@ -156,7 +153,7 @@ while True:
             print("\033[91m" + "Invalid swear count!")
 
 
-    elif command.lower() == "swear":
+    elif command.lower() in ["swear", ""]:
         swear()
 
     elif command.lower() == "stats":
@@ -174,7 +171,7 @@ while True:
         elif color_name in colors:
             random_color_mode = False
             color = colors[color_name]
-            print("\033[93m" + "Color changed to", color_name + "!")
+            print("\033[93m" + "Color changed to", color + color_name + "!")
         else:
             print("\033[91m" + "Unknown color!")
 
@@ -206,7 +203,9 @@ color [color] - changes color
 speed [seconds] - changes AutoSwear speed
 export [combo count] - creates a file with combos
 stats - displays statistics
-splash [splash count] - displays random splash texts""")
+splash [splash count] - displays random splash texts
+help - lists all commands
+""")
 
     elif command.lower().startswith("export "):
         try:
@@ -239,9 +238,6 @@ splash [splash count] - displays random splash texts""")
 
     elif command.lower() == "splash":
         splash()
-
-    elif command == "":
-        swear()
 
     elif command.lower() == "gubbjävel":
         rickroll()
