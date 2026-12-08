@@ -42,8 +42,8 @@ speed = 2
 gen_counter = 0
 export_counter = 0
 export_count = 10
-swear_count = 1
-splash_count = 1
+
+
 
 print("\n" + "\033[94m" + "========================================")
 print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
@@ -140,6 +140,7 @@ while True:
             print("\033[93m" + "\n" + "AutoSwear stopped!")
 
     elif command.lower().startswith("swear "):
+        swear_count = 1
         try:
             swear_count = int(command[6:])
             if swear_count <= 0:
@@ -224,6 +225,7 @@ help - lists all commands
         export()
 
     elif command.lower().startswith("splash "):
+        splash_count = 1
         try:
             splash_count = int(command[6:])
             if splash_count <= 0:
