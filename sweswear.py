@@ -94,16 +94,17 @@ def swear():
     print(color + combo, "\033[0m")
     gen_counter += 1
 
+file_name = "file"
 def export():
     global export_counter
-    file_path = "sweswear.txt"
     try:
-        with open(file_path, "x", encoding="utf-8") as f:
+        with open(f"{file_name}.txt", "x", encoding="utf-8") as f:
+            f.writelines("SweSwear" + "\n\n")
             for _ in range(int(export_count)):
                 f.writelines(generate() + "\n")
                 export_counter += 1
 
-            print("\033[93m" f"Created file '{file_path}' with", export_count, "combos!")
+            print("\033[93m" f"Created file '{file_name}.txt' with", export_count, "combos!")
 
     except FileExistsError:
         print("\033[91m" + "File already exists!")
@@ -202,24 +203,33 @@ swear [swear count] - prints swear combos
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
-export [combo count] - creates a file with combos
+export [file name] [combo count] - creates a file with combos
 stats - displays statistics
 splash [splash count] - displays random splash texts
 help - lists all commands
 """)
 
-    elif command.lower().startswith("export "):
-        try:
-            export_count = int(command[6:])
-            if export_count <= 0:
-                print("\033[91m" + "Can't export less than 1 combo!")
-                export_count = 10
+    elif command.lower() == "export" or command.lower().startswith("export "):
+        parts = command.split()
 
-            else:
-                export()
+        if len(parts) < 2:
+            print("\033[91m" + "Invalid export command!")
 
-        except ValueError:
-            print("\033[91m" + "Invalid combo count!")
+        else:
+            file_name = parts[1] if len(parts) > 1 else None
+
+            try:
+                export_count = int(parts[2]) if len(parts) > 2 else 10
+
+                if export_count <= 0:
+                    print("\033[91m" + "Can't export less than 1 combo!")
+                    export_count = 10
+
+                else:
+                    export()
+
+            except ValueError:
+                print("\033[91m" + "Invalid combo count!")
 
     elif command.lower() == "export":
         export()
@@ -227,7 +237,7 @@ help - lists all commands
     elif command.lower().startswith("splash "):
         splash_count = 1
         try:
-            splash_count = int(command[6:])
+            splash_count = int(command[7:])
             if splash_count <= 0:
                 print("\033[91m" + "Can't display less than 1 splash text!")
                 splash_count = 1
