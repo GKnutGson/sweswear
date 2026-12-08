@@ -153,7 +153,7 @@ while True:
             print("\033[91m" + "Invalid swear count!")
 
 
-    elif command.lower() == "swear":
+    elif command.lower() in ["swear", ""]:
         swear()
 
     elif command.lower() == "stats":
@@ -171,7 +171,7 @@ while True:
         elif color_name in colors:
             random_color_mode = False
             color = colors[color_name]
-            print("\033[93m" + "Color changed to", color_name + "!")
+            print("\033[93m" + "Color changed to", color + color_name + "!")
         else:
             print("\033[91m" + "Unknown color!")
 
@@ -203,7 +203,9 @@ color [color] - changes color
 speed [seconds] - changes AutoSwear speed
 export [combo count] - creates a file with combos
 stats - displays statistics
-splash [splash count] - displays random splash texts""")
+splash [splash count] - displays random splash texts
+help - lists all commands
+""")
 
     elif command.lower().startswith("export "):
         try:
@@ -236,9 +238,6 @@ splash [splash count] - displays random splash texts""")
 
     elif command.lower() == "splash":
         splash()
-
-    elif command == "":
-        swear()
 
     elif command.lower() == "gubbjävel":
         rickroll()
