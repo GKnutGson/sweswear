@@ -99,7 +99,7 @@ def export():
     file_path = "sweswear.txt"
     try:
         with open(file_path, "x", encoding="utf-8") as f:
-            for i in range(int(export_count)):
+            for _ in range(int(export_count)):
                 f.writelines(generate() + "\n")
                 export_counter += 1
 
