@@ -94,13 +94,11 @@ def swear():
     print(color + combo, "\033[0m")
     gen_counter += 1
 
-file_path = "sweswear.txt"
-
 def export():
     global export_counter
-    file = file_path
+    file_path = "sweswear.txt"
     try:
-        with open(file, "x", encoding="utf-8") as f:
+        with open(file_path, "x", encoding="utf-8") as f:
             for i in range(int(export_count)):
                 f.writelines(generate() + "\n")
                 export_counter += 1
@@ -108,8 +106,7 @@ def export():
             print("\033[93m" f"Created file '{file_path}' with", export_count, "combos!")
 
     except FileExistsError:
-        print("\033[91m" + "File already exists, retrying!")
-        export()
+        print("\033[91m" + "File already exists!")
 
 def rickroll():
     time.sleep(1)
