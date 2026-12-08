@@ -199,6 +199,7 @@ while True:
 
     elif command.lower() == "help":
         print("""Commands:
+swear [swear count] - prints swear combos
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
