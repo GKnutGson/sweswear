@@ -85,7 +85,7 @@ def generate():
         if random_color_mode:
             color = random.choice(list(colors.values()))
 
-        return(prefix + " " + swear1 + swear2)
+        return(prefix + " " + swear1 + swear2 + "!")
 
 def swear():
     global gen_counter
