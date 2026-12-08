@@ -43,6 +43,7 @@ gen_counter = 0
 export_counter = 0
 export_count = 10
 swear_count = 1
+splash_count = 1
 
 print("\n" + "\033[94m" + "========================================")
 print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
@@ -205,7 +206,7 @@ color [color] - changes color
 speed [seconds] - changes AutoSwear speed
 export [combo count] - creates a file with combos
 stats - displays statistics
-splash - displays a random splash text""")
+splash [splash count] - displays random splash texts""")
 
     elif command.lower().startswith("export "):
         try:
@@ -222,6 +223,19 @@ splash - displays a random splash text""")
 
     elif command.lower() == "export":
         export()
+
+    elif command.lower().startswith("splash "):
+        try:
+            splash_count = int(command[6:])
+            if splash_count <= 0:
+                print("\033[91m" + "Can't display less than 1 splash text!")
+                splash_count = 1
+            else:
+                for i in range(splash_count):
+                    splash()
+
+        except ValueError:
+            print("\033[91m" + "Invalid splash count!")
 
     elif command.lower() == "splash":
         splash()
