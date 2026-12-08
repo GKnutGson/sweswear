@@ -42,8 +42,7 @@ speed = 2
 gen_counter = 0
 export_counter = 0
 export_count = 10
-
-
+swear_count = 1
 
 print("\n" + "\033[94m" + "========================================")
 print("\033[91m" + "                S"+ "\033[38;5;208m" + "w" + "\033[93m" + "e" + "\033[92m" + "S" + "\033[96m" + "w" + "\033[94m" + "e" + "\033[95m" + "a" + "\033[38;5;210m" + "r")
@@ -68,7 +67,6 @@ splash()
 
 def generate():
     global color
-    global gen_counter
     while True:
         prefix = random.choice(swearboard0)
         swear1 = random.choice(swearboard1)
@@ -81,48 +79,36 @@ def generate():
             for i in range(3)
             for j in range(i + 1, 3)
         ):
+
             continue
 
         if random_color_mode:
             color = random.choice(list(colors.values()))
 
-        gen_counter += 1
+        return(prefix + " " + swear1 + swear2)
 
-        print(color + prefix, swear1 + swear2 + "!" + "\033[0m")
-        break
-
-def write():
-    global export_counter
-    while True:
-        prefix = random.choice(swearboard0)
-        swear1 = random.choice(swearboard1)
-        swear2 = random.choice(swearboard2)
-
-        words = [prefix.lower(), swear1.lower(), swear2.lower()]
-
-        if any(
-            words[i] in words[j] or words[j] in words[i]
-            for i in range(3)
-            for j in range(i + 1, 3)
-        ):
-            continue
-
-        export_counter += 1
-
-        return(prefix + " " + swear1 + swear2 + "!\n")
+def swear():
+    global gen_counter
+    combo = generate()
+    print(color + combo, "\033[0m")
+    gen_counter += 1
 
 file_path = "sweswear.txt"
 
 def export():
+    global export_counter
+    file = file_path
     try:
-        with open(file_path, "x", encoding="utf-8") as f:
+        with open(file, "x", encoding="utf-8") as f:
             for i in range(int(export_count)):
-                f.writelines(write())
+                f.writelines(generate() + "\n")
 
             print("\033[93m" f"Created file {file_path} with", export_count, "combos!")
+            export_counter += 1
 
     except FileExistsError:
-        print("\033[91m" + "File already exists!")
+        print("\033[91m" + "File already exists, retrying!")
+        export()
 
 def rickroll():
     time.sleep(1)
@@ -150,10 +136,27 @@ while True:
         time.sleep(1)
         try:
             while True:
-                generate()
+                swear()
                 time.sleep(speed)
         except KeyboardInterrupt:
             print("\033[93m" + "\n" + "AutoSwear stopped!")
+
+    elif command.lower().startswith("swear "):
+        try:
+            swear_count = int(command[6:])
+            if swear_count <= 0:
+                print("\033[91m" + "Can't swear less than once!")
+                swear_count = 1
+            else:
+                for i in range(swear_count):
+                    swear()
+
+        except ValueError:
+            print("\033[91m" + "Invalid swear count!")
+
+
+    elif command.lower() == "swear":
+        swear()
 
     elif command.lower() == "stats":
         print("\033[93m" "===== SweSwear stats =====")
@@ -223,7 +226,7 @@ splash - displays a random splash text""")
         splash()
 
     elif command == "":
-        generate()
+        swear()
 
     elif command.lower() == "gubbjävel":
         rickroll()
