@@ -102,9 +102,9 @@ def export():
         with open(file, "x", encoding="utf-8") as f:
             for i in range(int(export_count)):
                 f.writelines(generate() + "\n")
+                export_counter += 1
 
             print("\033[93m" f"Created file {file_path} with", export_count, "combos!")
-            export_counter += 1
 
     except FileExistsError:
         print("\033[91m" + "File already exists, retrying!")
