@@ -212,7 +212,7 @@ help - lists all commands
     elif command.lower() == "export" or command.lower().startswith("export "):
         parts = command.split()
 
-        if len(parts) < 2:
+        if len(parts) < 3:
             print("\033[91m" + "Invalid export command!")
 
         else:
@@ -230,9 +230,6 @@ help - lists all commands
 
             except ValueError:
                 print("\033[91m" + "Invalid combo count!")
-
-    elif command.lower() == "export":
-        export()
 
     elif command.lower().startswith("splash "):
         splash_count = 1
