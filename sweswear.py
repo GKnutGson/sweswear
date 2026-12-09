@@ -199,11 +199,11 @@ while True:
 
     elif command.lower() == "help":
         print("""Commands:
-swear [swear count] - prints swear combos
+swear [swear count] - print insults
 autoswear - swears automatically
 color [color] - changes color
 speed [seconds] - changes AutoSwear speed
-export [file name] [combo count] - creates a file with combos
+export [file name] [combo count] - creates a file with insults
 stats - displays statistics
 splash [splash count] - displays random splash texts
 help - lists all commands
