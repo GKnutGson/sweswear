@@ -4,11 +4,11 @@ A Swedish swear word combo generator
 ![screedshot](screenshot.png)
 
 ### Installation
-'''bash
+```bash
 git clone https://github.com/polyphemouse/sweswear.git
 cd sweswear
 python sweswear.py
-'''
+```
 ### Commands:
 - swear [swear count] - prints swear combos
 
