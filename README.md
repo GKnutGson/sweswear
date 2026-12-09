@@ -1,5 +1,5 @@
 # SweSwear
-A Swedish swear word combo generator
+A Swedish insult generator that combines swear words into insult combos
 
 ![screedshot](screenshot.png)
 
@@ -10,7 +10,7 @@ cd sweswear
 python sweswear.py
 ```
 ## Commands
-- swear [swear count] - prints swear combos
+- swear [swear count] - print insults
 
 - autoswear - swears automatically
 
@@ -18,7 +18,7 @@ python sweswear.py
 
 - speed [seconds] - changes AutoSwear speed
 
-- export [file name] [combo count] - creates a file with combos
+- export [file name] [combo count] - creates a file with insults
 
 - stats - displays statistics
 
