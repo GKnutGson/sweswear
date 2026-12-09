@@ -1,6 +1,8 @@
 # SweSwear
 A Swedish swear word combo generator
 
+![screedshot](screenshot.png)
+
 ### Commands:
 swear [swear count] - prints swear combos
 
