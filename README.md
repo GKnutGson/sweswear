@@ -3,13 +3,13 @@ A Swedish swear word combo generator
 
 ![screedshot](screenshot.png)
 
-### Installation
+## Installation
 ```bash
 git clone https://github.com/polyphemouse/sweswear.git
 cd sweswear
 python sweswear.py
 ```
-### Commands:
+## Commands
 - swear [swear count] - prints swear combos
 
 - autoswear - swears automatically
